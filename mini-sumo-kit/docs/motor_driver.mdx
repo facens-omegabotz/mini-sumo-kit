@@ -1,0 +1,95 @@
+---
+sidebar_label: 'Driver de motor'
+sidebar_position: 3
+---
+
+# Driver de motor DRV8871
+
+O driver de motor utilizado no projeto é o [**Texas Instruments DRV8871**](https://www.ti.com/product/DRV8871).
+Este driver foi escolhido devido às suas características técnicas como tamanho, tensão de operação, e corrente 
+máxima entregue pelo pacote.
+
+![Imagem da peça DRV8871, com 8 pinos e um thermal pad à mostra](./../static/img/drv8871_package.png)
+
+## Características principais
+
+As características levadas em conta para a escolha, listadas também no [datasheet](https://www.ti.com/lit/ds/symlink/drv8871.pdf), são:
+
+- Controle de um único motor;
+- Faixa de tensão de operação entre 6.5 $V$ e 45 $V$;
+- Corrente máxima de 3.6 $A$;
+- Interface de controle PWM;
+- Tamanho diminuto (4.9 mm x 6 mm);
+- Menor quantidade de GPIOs necessários para o controle 
+(em comparação com o [**TOSHIBA TB6612FNG**](https://toshiba.semicon-storage.com/ap-en/semiconductor/product/motor-driver-ics/brushed-dc-motor-driver-ics/detail.TB6612FNG.html))
+
+O circuito aplicado para o uso do DRV8871 é bastante simples, envolvendo somente capacitores de [bulk](https://www.bestpcbs.com/blog/2026/09/bulk-capacitor/)
+e [bypass](https://www.pcbmaster.com/news/bypass-capacitor.html) e um resistor para o limitador de corrente interno. 
+
+## Limitador de corrente (pino ILIM)
+
+O driver obriga o uso de um resistor para o limitador interno, sendo recomendado o uso de um resistor de 15 a 18 $k\Omega$ se desnecessária 
+a limitação de corrente, fazendo com que o driver entregue valores próximos da máxima corrente possível (3.6 $A$). 
+A relação do limitador de corrente é dada a partir de uma constante em volts $V_{ILIM}$ de valor típico igual a 64 $kV$, 
+a ser usada na seguinte equação:
+
+$$
+I_{TRIP} = \frac{V_{ILIM}}{R_{ILIM}}
+$$
+
+Onde $I_{TRIP}$ é a corrente máxima antes da ativação da queda de corrente, e $R_{ILIM}$, a resistência aplicada para o mecanismo de 
+limitação de corrente. A partir da equação, se usado um resistor de 18 $k\Omega$, deriva-se que: 
+
+$$
+I_{TRIP} = \frac{V_{ILIM}}{R_{ILIM}} \therefore I_{TRIP} = \frac{64 kV}{18 k\Omega} = 3.\overline{5} A
+$$
+
+## Controle com PWM
+
+O motor ligado ao driver obedece aos pinos **IN1** e **IN2**, permitindo que corrente passe entre **OUT1** e **OUT2**,
+como descrito na tabela abaixo.
+
+| IN1 | IN2 |  OUT1   |  OUT2   |
+| --- | --- | ------- | ------- |
+|  0  |  0  | High-Z  | High-Z  |
+|  0  |  1  |    L    |    H    |
+|  1  |  0  |    H    |    L    |
+|  1  |  1  |    L    |    L    |
+> Tabela verdade do funcionamento do driver de motor. "High-Z" quer dizer alta impedância.
+
+A partir dessa tabela verdade, é possível também controlar a velocidade do motor ao modular as entradas IN1 e IN2 com o uso de 
+PWM. Desse modo, o uso de bibliotecas como [MCPWM](https://docs.espressif.com/projects/esp-idf/en/v6.1.1/esp32/api-reference/peripherals/mcpwm.html)
+para o controle dos motores torna-se bastante simples (Preste atenção à versão do firmware para utilizar a documentação correta).
+
+
+Para o [_firmware_ do robô **Raimundão**](github.com/facens-omegabotz/Codigo_Raimundao), algo similar ao _snippet_ abaixo foi utilizado. O 
+_snippet_ é meramente ilustrativo de como um eventual controle de motor simples pode ser montado com o uso deste driver de motor.
+
+```cpp
+#include "driver/mcpwm.h"
+#include "soc/mcpwm_periph.h"
+
+// Configuração básica do MCPWM
+mcpwm_config_t cfg = {
+  .frequency = 1000u, // Valor em Hz. O DRV8871 pode usar até 200kHz como frequência, mas perde muita energia como calor.
+  .cmpr_a = 0u, // Valor de comparação para a geração de eventos de acordo com o duty cycle do PWM no pino A.
+  .cmpr_b = 0u,
+  .duty_mode = MCPWM_DUTY_MODE_0, // Modo de duty cycle
+  .counter_mode = MCPWM_UP_COUNTER, // Modo do contador de ciclos
+};
+
+// Configuração de pinos
+mcpwm_pin_config_t pin_cfg = {
+  .mcpwm0a_out_num = A0_GPIO,
+  .mcpwm0b_out_num = B0_GPIO,
+  .mcpwm1a_out_num = A1_GPIO,
+  .mcpwm1b_out_num = B1_GPIO,
+};
+
+// Exemplo de inicialização
+mcpwm_init(MCPWM_UNIT_0, MCPWM_TIMER_0, &cfg);
+mcpwm_init(MCPWM_UNIT_0, MCPWM_TIMER_1, &cfg);
+mcpwm_set_pin(MCPWM_UNIT_0, &pin_cfg);
+
+// Controle dos motores é posssível após a configuração... 
+```
