@@ -21,7 +21,7 @@ function HomepageHeader() {
           <Link
             className="button button--secondary button--lg"
             to="/docs/intro">
-            ⏩ Introdução rápida
+            ⏩ Introdução
           </Link>
         </div>
       </div>
