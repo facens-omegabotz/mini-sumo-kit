@@ -21,7 +21,7 @@ function HomepageHeader() {
           <Link
             className="button button--secondary button--lg"
             to="/docs/intro">
-            ⏩ Introdução
+            ⏩ Ir para a introdução
           </Link>
         </div>
       </div>
@@ -33,11 +33,12 @@ export default function Home(): ReactNode {
   const {siteConfig} = useDocusaurusContext();
   return (
     <Layout
-      title={`Hello from ${siteConfig.title}`}
-      description="Description will go into a meta tag in <head />">
+      title={`${siteConfig.title} - Omegabotz`}
+      description="Documentação acerca de uma placa de circuito para mini sumô de robôs">
       <HomepageHeader />
       <main>
         <HomepageFeatures />
+        <p style={{textAlign: 'center'}}>Todas as logomarcas da Espressif são marcas registradas da Espressif Systems (Shanghai) Co., Ltd.</p>
       </main>
     </Layout>
   );
