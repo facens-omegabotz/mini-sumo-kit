@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?><?xml-stylesheet type="text/xsl" href="atom.xsl"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+    <id>https://facens-omegabotz.github.io/mini-sumo-kit/blog</id>
+    <title>Mini Sumo Kit Omegabotz Blog</title>
+    <updated>2026-12-30T00:00:00.000Z</updated>
+    <generator>https://github.com/jpmonette/feed</generator>
+    <link rel="alternate" href="https://facens-omegabotz.github.io/mini-sumo-kit/blog"/>
+    <subtitle>Mini Sumo Kit Omegabotz Blog</subtitle>
+    <icon>https://facens-omegabotz.github.io/mini-sumo-kit/img/favicon.ico</icon>
+    <entry>
+        <title type="html"><![CDATA[Finalmente!]]></title>
+        <id>https://facens-omegabotz.github.io/mini-sumo-kit/blog/welcome</id>
+        <link href="https://facens-omegabotz.github.io/mini-sumo-kit/blog/welcome"/>
+        <updated>2026-12-30T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Finalmente consegui terminar a documentação (ao menos o básico). Pretendo fazer a localização para inglês e japonês]]></summary>
+        <content type="html"><![CDATA[<p>Finalmente consegui terminar a documentação (ao menos o básico). Pretendo fazer a localização para inglês e japonês
+(potencialmente terá 1 (um) leitor, e vai ser legal pra treinar).</p>
+<!-- -->
+<p><img decoding="async" loading="lazy" alt="Hitori Gotou, de Bocchi the Rock, em pose similar à Yabuki Joe após perder a luta final colocando tudo de si no ringue." src="https://facens-omegabotz.github.io/mini-sumo-kit/assets/images/ded-e29442b349e4c0bf7db2d92c79844ef3.jpg" width="825" height="413" class="img_ev3q"></p>
+<blockquote>
+<p>Deveria ter terminado isso antes!</p>
+</blockquote>
+<p>Desculpem a demora!</p>]]></content>
+        <author>
+            <name>Felipe Mastromauro Corrêa</name>
+            <uri>https://www.linkedin.com/in/felipemastromauro/</uri>
+        </author>
+        <category label="Olá!" term="Olá!"/>
+    </entry>
+</feed>

@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkmini_sumo_kit=self.webpackChunkmini_sumo_kit||[]).push([["886"],{5162(i){i.exports=JSON.parse('{"tags":[{"label":"Ol\xe1!","permalink":"/mini-sumo-kit/en/blog/tags/ola","description":"Tag para o primeiro post de alguma coisa.","count":1}]}')}}]);

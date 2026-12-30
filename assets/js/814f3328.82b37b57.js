@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkmini_sumo_kit=self.webpackChunkmini_sumo_kit||[]).push([["833"],{5513(e){e.exports=JSON.parse('{"title":"Recent posts","items":[{"title":"Finalmente!","permalink":"/mini-sumo-kit/blog/welcome","unlisted":false,"date":"2026-12-30T00:00:00.000Z"}]}')}}]);

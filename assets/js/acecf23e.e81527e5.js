@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkmini_sumo_kit=self.webpackChunkmini_sumo_kit||[]).push([["220"],{1912(i){i.exports=JSON.parse('{"blogBasePath":"/mini-sumo-kit/blog","blogTitle":"Blog","authorsListPath":"/mini-sumo-kit/blog/authors"}')}}]);
